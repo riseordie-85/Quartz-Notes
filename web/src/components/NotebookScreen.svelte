@@ -7,7 +7,7 @@
   import { store } from "../lib/store.svelte"
   import { router } from "../lib/router.svelte"
   import { argbToCss } from "../lib/richdoc"
-  import { errorMessage } from "../lib/pb"
+  import { errorMessage } from "../lib/pb.svelte"
   import TopBar from "./TopBar.svelte"
   import Icon from "./Icon.svelte"
   import PageSheet from "./PageSheet.svelte"

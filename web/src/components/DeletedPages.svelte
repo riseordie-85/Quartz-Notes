@@ -1,7 +1,7 @@
 <script lang="ts">
   // A notebook's deleted pages (devices forget them after a month), each with a Restore button.
   import { store } from "../lib/store.svelte"
-  import { errorMessage } from "../lib/pb"
+  import { errorMessage } from "../lib/pb.svelte"
   import type { Page } from "../lib/types"
 
   let { notebookId, onDone }: { notebookId: string; onDone: (restored: Page | null) => void } = $props()

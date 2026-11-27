@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { pb } from "../lib/pb"
+  import { pb } from "../lib/pb.svelte"
   import { store } from "../lib/store.svelte"
   import { href, router } from "../lib/router.svelte"
   import { argbToCss } from "../lib/richdoc"

@@ -4,6 +4,19 @@ import PocketBase, { ClientResponseError } from "pocketbase"
 export const pb = new PocketBase(location.origin)
 pb.autoCancellation(false)
 
+/** Set when the server stops accepting this browser's sign-in, for the sign-in screen to explain. */
+export const signIn = $state({ notice: null as string | null })
+
+// The server turning down our sign-in (it ran out, or the account changed) is answered with 401 on any
+// request. Drop it, so the app goes back to the sign-in screen rather than showing the error.
+pb.afterSend = (response, data) => {
+  if (response.status === 401 && pb.authStore.token && !response.url.includes("auth-with-password")) {
+    signIn.notice = "You've been signed out. Sign in again to carry on."
+    pb.authStore.clear()
+  }
+  return data
+}
+
 /** This browser's id, sent with every change so live updates of our own edits can be told apart. */
 export const DEVICE: string = (() => {
   const key = "quartz-device"

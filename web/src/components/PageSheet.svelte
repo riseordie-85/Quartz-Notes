@@ -8,7 +8,7 @@
   import { sameText, store } from "../lib/store.svelte"
   import { attachedOf, SIDE_ATTACHMENTS } from "../lib/attached"
   import { ATTACHMENT_TYPE, drag } from "../lib/drag.svelte"
-  import { DEVICE, errorMessage } from "../lib/pb"
+  import { DEVICE, errorMessage } from "../lib/pb.svelte"
   import { compactDoc, decodeDoc, fromPlainText, plainText, type RichDoc } from "../lib/richdoc"
   import { contentColorFor, heightFactor } from "../lib/scrapbook"
   import { coverIcon } from "../lib/coverIcons"

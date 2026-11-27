@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { errorMessage, pb } from "../lib/pb"
+  import { errorMessage, pb } from "../lib/pb.svelte"
 
-  let { onSignedIn }: { onSignedIn: () => void } = $props()
+  let { onSignedIn, notice = null }: { onSignedIn: () => void; notice?: string | null } = $props()
   let email = $state("")
   let password = $state("")
   let busy = $state(false)
@@ -27,6 +27,7 @@
     <img src="/icon-rounded.png" alt="" width="64" height="64" />
     <h1>Quartz Notes</h1>
     <p>Sign in with your sync account.</p>
+    {#if notice}<p class="notice" role="status">{notice}</p>{/if}
     <label>
       <span>Email</span>
       <input type="email" autocomplete="username" bind:value={email} required />
@@ -89,6 +90,12 @@
   }
   .error {
     color: #e53935;
+  }
+  .notice {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--accent, #d6004c) 12%, transparent);
   }
   button {
     margin-top: 6px;

@@ -1,7 +1,7 @@
 // Everything signed-in: the notes, notebooks and pages, kept current by live updates, and the
 // functions that save changes the same way the app does (with the revision they were based on).
 
-import { DEVICE, isConflict, pb } from "./pb"
+import { DEVICE, isConflict, pb } from "./pb.svelte"
 import {
   COLLECTIONS,
   type MediaFile,
@@ -56,7 +56,6 @@ class Store {
   prefs = $state<Prefs | null>(null)
   /** Stored files by app path ("media/abc.jpg", "fonts/Lora.ttf"). */
   media: Record<string, MediaFile> = $state({})
-  private unsubscribers: (() => void)[] = []
 
   async load() {
     this.error = null
@@ -74,20 +73,13 @@ class Store {
 
   private async subscribe() {
     this.stop()
-    this.unsubscribers.push(
-      await pb.collection("media").subscribe("*", (e) => {
-        const f = e.record as unknown as MediaFile
-        this.media[f.path] = f
-        if (f.path.startsWith("fonts/")) this.loadFonts([f])
-      }),
-    )
-    this.unsubscribers.push(
-      await pb.collection("prefs").subscribe("*", (e) => (this.prefs = e.record as unknown as Prefs)).catch(() => () => {}),
-    )
-    for (const c of COLLECTIONS) {
-      const off = await pb.collection(c).subscribe("*", (e) => this.put(c, e.record as unknown as SyncedRecord))
-      this.unsubscribers.push(off)
-    }
+    await pb.collection("media").subscribe("*", (e) => {
+      const f = e.record as unknown as MediaFile
+      this.media[f.path] = f
+      if (f.path.startsWith("fonts/")) this.loadFonts([f])
+    })
+    await pb.collection("prefs").subscribe("*", (e) => (this.prefs = e.record as unknown as Prefs)).catch(() => {})
+    for (const c of COLLECTIONS) await pb.collection(c).subscribe("*", (e) => this.put(c, e.record as unknown as SyncedRecord))
   }
 
   /** Makes imported fonts available to the page (they're used as "file:<name>"). */
@@ -132,8 +124,9 @@ class Store {
   }
 
   stop() {
-    this.unsubscribers.forEach((off) => off())
-    this.unsubscribers = []
+    // The store holds every live subscription, so drop them all at once: that just closes the connection,
+    // where taking them off one by one asks the server each time (turned down once we're signed out).
+    pb.realtime.unsubscribe().catch(() => {})
   }
 
   reset() {

@@ -4,7 +4,7 @@
   import { router } from "../lib/router.svelte"
   import { decodeDoc, previewLines } from "../lib/richdoc"
   import { noteColor } from "../lib/palette"
-  import { errorMessage } from "../lib/pb"
+  import { errorMessage } from "../lib/pb.svelte"
   import TopBar from "./TopBar.svelte"
   import Icon from "./Icon.svelte"
   import type { QuickNote } from "../lib/types"

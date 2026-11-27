@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte"
-  import { pb, errorMessage } from "./lib/pb"
+  import { pb, errorMessage, signIn } from "./lib/pb.svelte"
   import { store } from "./lib/store.svelte"
   import { router } from "./lib/router.svelte"
   import { theme } from "./lib/theme.svelte"
@@ -29,8 +29,10 @@
       await pb.collection("users").authRefresh()
       await store.load()
     } catch (e) {
+      // A sign-in the server turns down is cleared on the way (see pb), which brings back the sign-in screen.
       if (!pb.authStore.isValid) {
         signedIn = false
+        store.reset()
         return
       }
       loadError = errorMessage(e)
@@ -48,8 +50,9 @@
   })
 
   function signOut() {
-    pb.authStore.clear()
+    signIn.notice = null
     store.reset()
+    pb.authStore.clear()
     signedIn = false
   }
 
@@ -65,7 +68,9 @@
 
 {#if !signedIn}
   <Login
+    notice={signIn.notice}
     onSignedIn={() => {
+      signIn.notice = null
       signedIn = true
       start()
     }}

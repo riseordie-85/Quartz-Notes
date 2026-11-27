@@ -5,7 +5,7 @@
   import { sameText, store } from "../lib/store.svelte"
   import type { QuickNote } from "../lib/types"
   import { router } from "../lib/router.svelte"
-  import { DEVICE, errorMessage } from "../lib/pb"
+  import { DEVICE, errorMessage } from "../lib/pb.svelte"
   import { compactDoc, decodeDoc, plainText, type RichDoc } from "../lib/richdoc"
   import { NOTE_COLORS, noteColor, inkOn } from "../lib/palette"
   import TopBar from "./TopBar.svelte"

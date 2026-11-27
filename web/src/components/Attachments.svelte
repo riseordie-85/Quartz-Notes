@@ -3,7 +3,7 @@
   import { store } from "../lib/store.svelte"
   import VoicePlayer from "./VoicePlayer.svelte"
   import Icon from "./Icon.svelte"
-  import { errorMessage } from "../lib/pb"
+  import { errorMessage } from "../lib/pb.svelte"
   import { lightbox, notePictures } from "../lib/lightbox.svelte"
 
   let {
