@@ -23,8 +23,11 @@ The image is private on GitHub to start with. Pick one:
 ### 2. Start it in Dockge
 
 ```sh
-sudo mkdir -p /mnt/storage/quartz-sync/pb_data
+sudo mkdir -p /opt/stacks/quartz-sync/pb_data
 ```
+
+The data stays on the NUC's internal drive, next to the stack. Not on the USB drive: when that one
+hit read errors it went read-only and the server couldn't open its database.
 
 In Dockge: **+ Compose** → name it `quartz-sync` → paste [`compose.yaml`](compose.yaml) → **Deploy**.
 It listens only on the NUC itself (`127.0.0.1:8090`).
@@ -74,8 +77,14 @@ address bar, or the menu → Install).
 Turn on PocketBase's own backups and sync those, rather than the live database file:
 
 1. Dashboard → **Settings → Backups** → enable scheduled backups (for example daily at 3 AM,
-   keep 7). They're written to `/mnt/storage/quartz-sync/pb_data/backups`.
-2. Add `/mnt/storage/quartz-sync/pb_data/backups` to Syncthing, alongside Nodebook's backup.
+   keep 7). They're written to `/opt/stacks/quartz-sync/pb_data/backups`.
+2. Add `/opt/stacks/quartz-sync/pb_data/backups` to Syncthing, alongside Nodebook's backup, so a copy
+   lives off the NUC.
+
+If the server won't start with `database disk image is malformed`, check both database files with
+`sudo sqlite3 /opt/stacks/quartz-sync/pb_data/data.db "pragma integrity_check;"` (and the same for
+`auxiliary.db`). `auxiliary.db` only holds request logs: if it's the damaged one, move it out of
+`pb_data` and start again. If `data.db` is damaged, restore the latest backup.
 
 ## Updating
 

@@ -8,5 +8,7 @@ services:
     ports:
       - "127.0.0.1:8090:8090"
     volumes:
-      # The database and uploaded files. Back this folder up (Syncthing, like Nodebook).
-      - /mnt/storage/quartz-sync/pb_data:/pb/pb_data
+      # The database and uploaded files, next to this file on the NUC's internal drive
+      # (/opt/stacks/quartz-sync/pb_data). A USB drive can drop into read-only mode and take the server
+      # down with it, so keep the live data here and copy backups out (see README).
+      - ./pb_data:/pb/pb_data
